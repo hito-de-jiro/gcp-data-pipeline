@@ -1,0 +1,18 @@
+# IDE
+.idea/
+
+# Virtualenv
+.env
+
+# Project data
+data/*/*.parquet
+
+# uv
+.uv/
+
+# DuckDB
+*.duckdb
+*.duckdb.wal
+
+# Draft project
+draft.txt
