@@ -12,18 +12,23 @@ BUCKET_NAME = os.getenv("BUCKET_NAME", "default-bucket")
 SYMBOL = "BTCUSDT"
 
 url = f"https://api.binance.com/api/v3/ticker/24hr?symbol={SYMBOL}"
-response = requests.get(url)
-data = response.json()
 
-df = pd.DataFrame([{
-    "symbol": data["symbol"],
-    "price": float(data["lastPrice"]),
-    "volume": float(data["volume"]),
-    "timestamp": datetime.now(UTC)
-}])
+rows = []
+for _ in range(50):
+    response = requests.get(url)
+    data = response.json()
+
+    rows.append({
+        "symbol": data["symbol"],
+        "price": float(data["lastPrice"]),
+        "volume": float(data["volume"]),
+        "timestamp": datetime.now(UTC)
+    })
+
+df = pd.DataFrame(rows)
 
 now = datetime.now(UTC)
-path = f"./data/{now.year}/{now.month:02d}/{now.day:02d}/"
+path = f"data/{now.year}/{now.month:02d}/{now.day:02d}/"
 os.makedirs(path, exist_ok=True)
 
 file_name = f"{path}crypto_{now.strftime('%Y%m%d')}.parquet"
